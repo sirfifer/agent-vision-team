@@ -678,9 +678,9 @@ The KG Librarian syncs important graph entries to human-readable files:
 npm run setup
 
 # Or manually:
-cd mcp-servers/knowledge-graph && uv sync --dev
-cd mcp-servers/quality && uv sync --dev
-cd mcp-servers/governance && uv sync --dev
+cd mcp-servers/knowledge-graph && uv sync --extra dev
+cd mcp-servers/quality && uv sync --extra dev
+cd mcp-servers/governance && uv sync --extra dev
 
 # Optional: extension
 cd extension && npm install

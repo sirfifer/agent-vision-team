@@ -193,9 +193,9 @@ npm run setup
 
 # Or manually:
 # MCP Servers
-cd mcp-servers/knowledge-graph && uv sync --dev
-cd mcp-servers/quality && uv sync --dev
-cd mcp-servers/governance && uv sync --dev
+cd mcp-servers/knowledge-graph && uv sync --extra dev
+cd mcp-servers/quality && uv sync --extra dev
+cd mcp-servers/governance && uv sync --extra dev
 
 # Gateway (optional, for remote mode)
 cd server && uv sync
@@ -520,7 +520,7 @@ All scripts live in `scripts/ci/` and are aliased in `package.json`:
 
 | Command | What It Does |
 |---------|-------------|
-| `npm run setup` | Install all dependencies (npm ci + uv sync --dev) |
+| `npm run setup` | Install all dependencies (npm ci + uv sync --extra dev) |
 | `npm run lint` | ESLint (TypeScript) + Prettier + Ruff (Python) |
 | `npm run lint:fix` | Auto-fix lint and format issues |
 | `npm run typecheck` | tsc --noEmit for extension + webview |
