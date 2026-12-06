@@ -50,6 +50,14 @@ echo ""
 # ---------------------------------------------------------------------------
 # Ruff — Python lint
 # ---------------------------------------------------------------------------
+# Ruff runs through uvx at a pinned version so CI and local runs agree and a
+# new Ruff release cannot silently change the result (Ruff 0.16 started
+# formatting Markdown code blocks, for example). Override with RUFF_VERSION.
+# Bump deliberately: run './scripts/ci/lint.sh --fix' with the new version
+# and commit the result in the same change.
+RUFF_VERSION="${RUFF_VERSION:-0.15.22}"
+ruff() { uvx "ruff@${RUFF_VERSION}" "$@"; }
+
 PYTHON_DIRS=(
   "mcp-servers/knowledge-graph"
   "mcp-servers/quality"

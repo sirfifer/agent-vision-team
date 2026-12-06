@@ -43,7 +43,7 @@ run_python_tests() {
   echo "--- pytest: $name ---"
   cd "$dir"
   local rc=0
-  uv run pytest tests/ -v || rc=$?
+  env -u VIRTUAL_ENV uv run --extra dev pytest tests/ -v || rc=$?
   if [ "$rc" -eq 5 ]; then
     echo "  (no tests collected — skipping)"
   elif [ "$rc" -ne 0 ]; then

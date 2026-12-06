@@ -14,11 +14,11 @@ All data is protected by a three-tier system preventing accidental corruption of
 ## Quick Start
 
 ```bash
-# Install dependencies
-uv sync
+# Install dependencies (pytest lives in the `dev` extra)
+uv sync --extra dev
 
 # Run tests
-uv run pytest
+uv run --extra dev pytest
 
 # Start server (SSE on port 3101)
 uv run python -m collab_kg.server
